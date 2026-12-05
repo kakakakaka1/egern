@@ -9,12 +9,10 @@
    ```text
    https://raw.githubusercontent.com/kakakakaka1/egern/main/egern/nas-whitelist.yaml
    ```
-3. 导入后点击该模块进入详情页，在 **Env（环境变量）** 中填入以下变量（模块级 Env 会自动覆盖所有内置脚本和小组件）：
-   - `API_SECRET`（**必填**）：NAS `/etc/nas-ip-knock/config.json` 中的 `secret`
-   - `HOME_SSIDS`（**建议填写**）：家里 Wi-Fi 名称，多个用英文逗号分隔，如 `MyHome,MyHome_5G`（留空也会自动通过局域网探活判断）
-   - `CLIENT_ID`（选填，默认 `iphone`）：设备标识，多台设备分别填不同 ID 互不顶掉
-   - `REVOKE_ON_HOME`（选填，默认 `true`）：连回家里 Wi-Fi 时自动回收此前在外放行的公网 IP
-   - `NOTIFY_ON_CHANGE`（选填，默认 `true`）：仅在放行/换 IP/回收发生变更时发通知
+3. 导入后点击该模块进入设置页，模块已通过 `env_schema` 自动生成可视化表单（无需手动输入变量名），直接填写/开关即可：
+   - **API 签名密钥（必填）**：NAS `/etc/nas-ip-knock/config.json` 中的 `secret`
+   - **家里 Wi-Fi 名称 (SSID)**：多个用英文逗号分隔，如 `MyHome,MyHome_5G`（留空也会自动通过局域网探活判断）
+   - **设备标识**（默认 `iphone`）、**主/备/内网接口地址**、**回家自动回收外网 IP**（开关）、**变更时发送通知**（开关）均可直接在界面里修改。
 
 ## 查看 NAS 白名单
 

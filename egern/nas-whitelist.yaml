@@ -2,6 +2,46 @@ name: "NAS 动态白名单"
 description: "非家里内网时自动将手机 CN 出口 IP 加入 NAS nftables 白名单（全端口放行），换 IP 自动删旧保新，回家自动回收，并支持小组件查看白名单。"
 author: "kakakakaka1"
 
+env_schema:
+  API_SECRET:
+    name: "API 签名密钥（必填）"
+    description: "对应 NAS /etc/nas-ip-knock/config.json 中的 secret"
+    default_value: ""
+  HOME_SSIDS:
+    name: "家里 Wi-Fi 名称 (SSID)"
+    description: "连上这些 Wi-Fi 时判定为家里内网；多个用英文逗号分隔，留空将自动通过内网探活识别"
+    default_value: ""
+  CLIENT_ID:
+    name: "设备标识"
+    description: "单设备槽位名（同一标识换 IP 时自动删旧保新；多台设备请填不同标识）"
+    default_value: "iphone"
+  API_ENDPOINT:
+    name: "主公网接口地址"
+    description: "外网直连上报地址（强制走 DIRECT 出口）"
+    default_value: "http://fn.rar.li:8861"
+  BACKUP_ENDPOINT:
+    name: "备用公网接口地址"
+    description: "主地址不可达时自动切换的备用地址"
+    default_value: "http://pve.111143.xyz:8861"
+  LAN_ENDPOINT:
+    name: "内网接口地址"
+    description: "在家里内网时用于探活、查看白名单及回收外网 IP"
+    default_value: "http://192.168.2.13:8861"
+  REVOKE_ON_HOME:
+    name: "回家自动回收外网 IP"
+    description: "连回家里 Wi-Fi 后自动删除此前在外网放行的公网 IP"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NOTIFY_ON_CHANGE:
+    name: "变更时发送通知"
+    description: "仅在放行、换 IP 或回收时发通知，IP 未变静默不打扰"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+
 rules:
   - domain:
       match: "fn.rar.li"
