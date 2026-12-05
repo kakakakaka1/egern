@@ -1,0 +1,17 @@
+[Unit]
+Description=NAS Dynamic nftables Whitelist Knock Daemon
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/nas-ip-knock -c /etc/nas-ip-knock/config.json
+Restart=always
+RestartSec=3
+User=root
+NoNewPrivileges=false
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

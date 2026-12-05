@@ -1,0 +1,78 @@
+name: "NAS 动态白名单"
+description: "非家里内网时自动将手机 CN 出口 IP 加入 NAS nftables 白名单（全端口放行），换 IP 自动删旧保新，回家自动回收，并支持小组件查看白名单。"
+author: "kakakakaka1"
+
+rules:
+  - domain:
+      match: "fn.rar.li"
+      policy: DIRECT
+  - domain:
+      match: "pve.111143.xyz"
+      policy: DIRECT
+
+scriptings:
+  - network:
+      name: "NAS白名单-切网自动同步"
+      script_url: "https://raw.githubusercontent.com/kakakakaka1/egern/main/egern/nas-knock.js"
+      update_interval: 86400
+      timeout: 15
+      env:
+        MODE: "network"
+        API_ENDPOINT: "http://fn.rar.li:8861"
+        BACKUP_ENDPOINT: "http://pve.111143.xyz:8861"
+        LAN_ENDPOINT: "http://192.168.2.13:8861"
+        API_SECRET: ""
+        CLIENT_ID: "iphone"
+        HOME_SSIDS: ""
+        REVOKE_ON_HOME: "true"
+        NOTIFY_ON_CHANGE: "true"
+
+  - schedule:
+      name: "NAS白名单-定时兜底同步"
+      cron: "*/5 * * * *"
+      script_url: "https://raw.githubusercontent.com/kakakakaka1/egern/main/egern/nas-knock.js"
+      update_interval: 86400
+      timeout: 15
+      env:
+        MODE: "schedule"
+        API_ENDPOINT: "http://fn.rar.li:8861"
+        BACKUP_ENDPOINT: "http://pve.111143.xyz:8861"
+        LAN_ENDPOINT: "http://192.168.2.13:8861"
+        API_SECRET: ""
+        CLIENT_ID: "iphone"
+        HOME_SSIDS: ""
+        REVOKE_ON_HOME: "true"
+        NOTIFY_ON_CHANGE: "true"
+
+  - generic:
+      name: "NAS白名单-手动同步与查看"
+      script_url: "https://raw.githubusercontent.com/kakakakaka1/egern/main/egern/nas-knock.js"
+      update_interval: 86400
+      timeout: 15
+      env:
+        MODE: "status"
+        API_ENDPOINT: "http://fn.rar.li:8861"
+        BACKUP_ENDPOINT: "http://pve.111143.xyz:8861"
+        LAN_ENDPOINT: "http://192.168.2.13:8861"
+        API_SECRET: ""
+        CLIENT_ID: "iphone"
+        HOME_SSIDS: ""
+        REVOKE_ON_HOME: "true"
+        NOTIFY_ON_CHANGE: "true"
+
+  - generic:
+      name: "NAS白名单-小组件"
+      script_url: "https://raw.githubusercontent.com/kakakakaka1/egern/main/egern/nas-widget.js"
+      update_interval: 86400
+      timeout: 15
+      env:
+        API_ENDPOINT: "http://fn.rar.li:8861"
+        BACKUP_ENDPOINT: "http://pve.111143.xyz:8861"
+        LAN_ENDPOINT: "http://192.168.2.13:8861"
+        API_SECRET: ""
+        CLIENT_ID: "iphone"
+        HOME_SSIDS: ""
+
+widgets:
+  - name: "NAS 白名单"
+    script_name: "NAS白名单-小组件"
