@@ -20,10 +20,25 @@
 - **手动触发并弹窗**：在 Egern **工具 → 脚本（Scripts）** 中点击运行「NAS白名单-手动同步与查看」。
 - **NAS 命令行**：SSH 登录 NAS 运行 `/root/nft.sh status`。
 
+## Surge（iOS / Mac）导入方式
+
+1. 打开 Surge → **模块（Modules）→ 从 URL 安装新模块**
+2. 粘贴模块链接：
+   ```text
+   https://raw.githubusercontent.com/kakakakaka1/egern/main/surge/nas-whitelist.sgmodule
+   ```
+3. 点击模块参数设置（可视化编辑，无需改脚本）：
+   - `secret`（**必填**）：NAS `/etc/nas-ip-knock/config.json` 中的 `secret`
+   - `client_id`（**多设备请填不同名**）：如 `mac` / `ipad` / `iphone`
+   - `home_ssids`：家里 Wi-Fi 名称（多个用 `|` 分隔；留空也会自动内网探活，支持 Mac 有线网卡）
+4. 在 Surge 首页面板（Panel）即可实时查看 NAS 动态与静态白名单，点击面板可手动刷新。
+
 ## 目录结构
 
 - `egern/nas-whitelist.yaml` — Egern 模块配置文件
-- `egern/nas-knock.js` — 切网自动同步 / 定时兜底 / 回家回收 / 手动查看脚本
+- `egern/nas-knock.js` — Egern 切网自动同步 / 定时兜底 / 回家回收 / 手动查看脚本
 - `egern/nas-widget.js` — Egern 原生小组件脚本
+- `surge/nas-whitelist.sgmodule` — Surge（iOS / Mac）模块配置文件
+- `surge/nas-knock.js` — Surge 切网同步 / 定时兜底 / 回家回收 / Panel 面板脚本
 - `server/nas_ip_knock.py` — NAS 端零依赖 Python 3 认证守护进程
 - `server/nas-ip-knock.service` — systemd 服务文件

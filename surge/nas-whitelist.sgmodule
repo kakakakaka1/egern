@@ -1,0 +1,17 @@
+#!name=NAS 动态白名单
+#!desc=非家里内网时自动将当前设备 CN 出口 IP 加入 NAS nftables 白名单（全端口放行），换 IP 自动删旧保新，回家自动回收，支持面板查看白名单（适配 Surge iOS / Mac）。
+#!category=NAS
+#!arguments=secret:,client_id:mac,home_ssids:,revoke_on_home:true,notify_on_change:true,api_endpoint:http://fn.rar.li:8861,backup_endpoint:http://pve.111143.xyz:8861,lan_endpoint:http://192.168.2.13:8861
+#!arguments-desc=secret: 【必填】NAS API 签名密钥\nclient_id: 【多设备请填不同名】设备标识，如 mac / ipad / iphone\nhome_ssids: 家里 Wi-Fi 名称（多个用 | 分隔，留空也会自动通过内网探活识别，支持 Mac 有线网卡）\nrevoke_on_home: 连回家里内网后自动回收外网 IP（true/false）\nnotify_on_change: 放行/换 IP/回收时发通知（true/false）\napi_endpoint: 主公网接口地址\nbackup_endpoint: 备用公网接口地址\nlan_endpoint: 家里内网接口地址
+
+[Rule]
+DOMAIN,fn.rar.li,DIRECT
+DOMAIN,pve.111143.xyz,DIRECT
+
+[Panel]
+nas-whitelist-panel = script-name=nas-whitelist-panel,update-interval=900
+
+[Script]
+nas-whitelist-network = type=event,event-name=network-changed,script-path=https://raw.githubusercontent.com/kakakakaka1/egern/main/surge/nas-knock.js,timeout=15,argument="mode=network&secret={{{secret}}}&client_id={{{client_id}}}&home_ssids={{{home_ssids}}}&revoke_on_home={{{revoke_on_home}}}&notify_on_change={{{notify_on_change}}}&api_endpoint={{{api_endpoint}}}&backup_endpoint={{{backup_endpoint}}}&lan_endpoint={{{lan_endpoint}}}"
+nas-whitelist-schedule = type=cron,cronexpr="*/5 * * * *",script-path=https://raw.githubusercontent.com/kakakakaka1/egern/main/surge/nas-knock.js,timeout=15,argument="mode=schedule&secret={{{secret}}}&client_id={{{client_id}}}&home_ssids={{{home_ssids}}}&revoke_on_home={{{revoke_on_home}}}&notify_on_change={{{notify_on_change}}}&api_endpoint={{{api_endpoint}}}&backup_endpoint={{{backup_endpoint}}}&lan_endpoint={{{lan_endpoint}}}"
+nas-whitelist-panel = type=generic,script-path=https://raw.githubusercontent.com/kakakakaka1/egern/main/surge/nas-knock.js,timeout=15,argument="mode=panel&secret={{{secret}}}&client_id={{{client_id}}}&home_ssids={{{home_ssids}}}&revoke_on_home={{{revoke_on_home}}}&notify_on_change={{{notify_on_change}}}&api_endpoint={{{api_endpoint}}}&backup_endpoint={{{backup_endpoint}}}&lan_endpoint={{{lan_endpoint}}}"
